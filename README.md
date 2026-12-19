@@ -21,7 +21,8 @@ None. The site has no secrets or server-side configuration.
 ## Files
 
 - `index.html`: the whole site (markup, styles and script)
-- `img/`: book covers (including the First Love back cover), photos, the logo and the five assessment QR codes (`emblem.png` is included but not used by the page yet)
+- `img/`: book covers (including the First Love back cover), photos, the logo, the favicon (`emblem.png`) and the five assessment QR codes
+- `saturated-group-discussion-questions.pdf`: free small-group discussion questions for Saturated, hosted with the site
 
 ## Web forms
 
