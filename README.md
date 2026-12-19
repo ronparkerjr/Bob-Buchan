@@ -29,5 +29,5 @@ The contact form and the First Love That Lasts order form send to teachingbeliev
 
 ## Not yet connected
 
-- The "Buy the audiobook" button needs Square checkout connected. First Love That Lasts orders arrive by email with no payment taken. The overseas shipping cost is still to be decided.
+- The "Buy the audiobook" buttons (Saturated and Revitalization, $3 each) need Square checkout connected, with the audio files delivered by email after payment. Do not publish the private Dropbox/iCloud source links. First Love That Lasts orders arrive by email with no payment taken. The overseas shipping cost is still to be decided.
 - The Marriage Questions topics are waiting on Bob's "Let's Talk" question links; each topic currently says the questions are coming soon.
