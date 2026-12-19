@@ -112,7 +112,8 @@ nav a.cta{background:var(--gold);color:#1d1203;font-weight:600}
 .price{background:rgba(255,255,255,.08);border-radius:14px;padding:20px;align-self:center}
 .price b{font:600 40px/1 var(--serif);color:#f3c56f;display:block}
 .price ul{padding-left:18px;margin:12px 0 16px;color:#c6dadd;font-size:15px}
-@media(max-width:960px){.books{grid-template-columns:1fr}.book.rare{grid-template-columns:150px minmax(0,1fr)}.price{grid-column:1/-1}}
+.books{grid-template-columns:repeat(3,minmax(0,1fr))}.book{grid-template-columns:1fr;align-content:start}.book img{width:150px}
+@media(max-width:960px){.books{grid-template-columns:1fr}.book{grid-template-columns:150px minmax(0,1fr)}.book.rare{grid-template-columns:150px minmax(0,1fr)}.price{grid-column:1/-1}}
 @media(max-width:520px){.book,.book.rare{grid-template-columns:1fr}.book img{width:140px}}
 
 /* resources */
@@ -176,6 +177,52 @@ textarea{min-height:140px;resize:vertical}
 #sent{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
 @media(max-width:820px){.contact .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 
+/* first love order */
+.order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:48px;background:var(--card);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
+.order form{box-shadow:none;padding:0;background:none}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-self:start}
+.covers figure{margin:0}
+.covers img{border-radius:4px;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
+.covers figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
+.order .facts2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.order .facts2 span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+#osent{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+@media(max-width:860px){.order{grid-template-columns:1fr}.covers{max-width:360px}.three{grid-template-columns:1fr 1fr}.three label:first-child{grid-column:1/-1}}
+
+/* assessment */
+.assess{background:var(--soft)}
+.quiz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.q{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
+.q small{font-size:14px;font-weight:600;color:var(--gold-ink)}
+.q h3{font-size:21px;margin:0;flex:1}
+.q img{width:132px;background:#fff;border-radius:10px;padding:6px;align-self:center}
+.q .scan{font-size:13px;color:var(--mute);text-align:center;margin:-6px 0 0}
+.q .btn{justify-content:center;font-size:15px;padding:0 14px;text-align:center;line-height:1.2}
+.bar{display:flex;gap:6px;margin-top:4px}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.on{background:var(--gold)}
+@media(max-width:1100px){.quiz{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.quiz{grid-template-columns:1fr}}
+
+/* marriage */
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.topic{border-radius:18px;padding:24px;background:#f4d9d5;color:#3a1212;min-height:180px;display:flex;flex-direction:column}
+.topic:nth-child(2){background:#f6e7c8;color:#2b1d05}
+.topic:nth-child(3){background:#d7ebe6;color:#0e3328}
+.topic:nth-child(4){background:#e5dcef;color:#2a1840}
+.topic h3{flex:1}
+.topic p{font-size:15px;margin:0;opacity:.85}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.topics{grid-template-columns:1fr}}
+.avatar{display:flex;gap:14px;align-items:center;margin-top:24px}
+.avatar img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid #f3c56f;flex:none}
+.avatar blockquote{margin:0}
+.logo-chip{background:#fff;border-radius:12px;padding:10px 14px;display:inline-block}
+.logo-chip img{height:34px;width:auto}
+.ftag{color:#f3c56f;font:500 18px var(--serif);margin:0}
+
 footer{background:var(--deeper);color:#bcd2d5;padding:48px max(5vw,16px) 36px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
 footer .brand{color:#fff}
@@ -195,7 +242,8 @@ footer nav{margin:0}
     </a>
     <nav aria-label="Main">
       <a href="#books">Books</a>
-      <a href="#resources">Resources</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#marriage">Marriage</a>
       <a href="#gospel">The Gospel</a>
       <a href="#about">About Bob</a>
       <a class="cta" href="#contact">Contact</a>
@@ -296,6 +344,41 @@ footer nav{margin:0}
       <p class="lead" style="margin:0;max-width:44ch">Ordering and shipping are handled by Amazon, Walmart and Barnes &amp; Noble. One title is ordered directly from Bob and Linda.</p>
     </div>
     <div class="books" id="shelf"></div>
+
+    <div class="order" id="order">
+      <div class="covers">
+        <figure><img src="img/firstlove.jpg" alt="First Love That Lasts, front cover" width="850" height="1433" loading="lazy"><figcaption>Front cover</figcaption></figure>
+        <figure><img src="img/firstlove-back.jpg" alt="First Love That Lasts, back cover" width="857" height="1428" loading="lazy"><figcaption>Back cover</figcaption></figure>
+      </div>
+      <div>
+        <div class="kicker">Order directly from Bob &amp; Linda</div>
+        <h3 style="font-size:clamp(26px,3vw,34px)">First Love That Lasts (1988)</h3>
+        <p style="color:var(--mute)">Bob wrote and published this book in 1988. The only way to purchase it is by contacting Bob and Linda directly through this site.</p>
+        <div class="facts2"><span>$10.00, US shipping included</span><span>Overseas shipping extra</span><span>About 225 copies available</span><span>Allow 2–3 weeks for shipping</span></div>
+        <form id="oform" novalidate style="margin-top:18px">
+          <div class="two">
+            <label for="oname">Your name *<input id="oname" autocomplete="name" required></label>
+            <label for="oemail">Email address *<input id="oemail" type="email" autocomplete="email" required></label>
+          </div>
+          <label for="ostreet">Shipping street address *<input id="ostreet" autocomplete="street-address" required></label>
+          <div class="three">
+            <label for="ocity">City *<input id="ocity" autocomplete="address-level2" required></label>
+            <label for="ostate">State / Province *<input id="ostate" autocomplete="address-level1" required></label>
+            <label for="ozip">ZIP / Postal code *<input id="ozip" autocomplete="postal-code" required></label>
+          </div>
+          <label for="ocountry">Country
+            <select id="ocountry" autocomplete="country-name">
+              <option>United States (free shipping included)</option>
+              <option>Canada (overseas / international shipping extra)</option>
+              <option>United Kingdom (overseas shipping extra)</option>
+              <option>Other international (overseas shipping extra)</option>
+            </select>
+          </label>
+          <button class="btn gold" type="submit" style="justify-self:start">Submit order &amp; pay $10.00 via Square</button>
+          <p id="osent" role="status">Square checkout isn't connected yet, so no order was placed. Once it is, this button will take you to payment and Bob &amp; Linda will be notified at teachingbeliever@gmail.com.</p>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -309,14 +392,14 @@ footer nav{margin:0}
         <h3>Bible Knowledge Assessment</h3>
         <div class="areas" title="Five key areas" aria-label="Covers five key areas"><i></i><i></i><i></i><i></i><i></i></div>
         <p>Test your knowledge of Scripture with a multiple-choice assessment. It focuses on five key areas, information every Christian should learn.</p>
-        <a class="btn" href="https://teaching-believers.vibepreview.app/bible-knowledge-assessment">Take the free assessment</a>
+        <a class="btn" href="#assessment">Take the free assessment</a>
       </article>
       <article class="tile t2">
         <svg class="art" viewBox="0 0 84 84" aria-hidden="true"><circle cx="32" cy="42" r="22" fill="#fff" stroke="#3a1212" stroke-width="3"/><circle cx="52" cy="42" r="22" fill="#e07a6f" fill-opacity=".55" stroke="#3a1212" stroke-width="3"/></svg>
         <h3>Marriage Questions</h3>
         <div class="chips"><span>Communication</span><span>Conflict resolution</span><span>Finances</span><span>Sexuality</span></div>
         <p>Bob and Linda do marriage coaching. These free discussion questions help couples talk about what matters most.</p>
-        <a class="btn" href="https://teaching-believers.vibepreview.app/marriage-questions">See the questions</a>
+        <a class="btn" href="#marriage">See the questions</a>
       </article>
       <article class="tile t3">
         <svg class="art" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="#f3c56f" opacity=".18"/><circle cx="42" cy="42" r="22" fill="#f3c56f" opacity=".25"/><path d="M42 16v52M28 32h28" stroke="#f3c56f" stroke-width="6" stroke-linecap="round"/></svg>
@@ -328,13 +411,37 @@ footer nav{margin:0}
   </div>
 </section>
 
+<section class="band assess" id="assessment">
+  <div class="wrap">
+    <div class="kicker">Free · 5 sections</div>
+    <h2>Bible Knowledge Assessment</h2>
+    <p class="lead">Unfortunately, a lot of people are not grounded in their understanding of essential Bible truths. You can test your knowledge of Scripture with this multiple-choice assessment. This is not an evaluation of what you know about Bible trivia. It focuses on 5 key areas, information every Christian should learn.</p>
+    <p style="color:var(--mute);margin:0">Click a button to take that section online, or scan its QR code with your mobile device.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band" id="marriage">
+  <div class="wrap">
+    <div class="kicker">For couples</div>
+    <h2>Marriage Questions</h2>
+    <p class="lead">Bob and his wife Linda do marriage coaching. This is a free resource of discussion questions for couples, organized by topic: communication, conflict resolution, finances, and sexuality. Couples pick the questions most applicable to them and talk through them together.</p>
+    <div class="topics">
+      <article class="topic"><h3>Communication</h3><p>Questions for this topic are coming soon.</p></article>
+      <article class="topic"><h3>Conflict Resolution</h3><p>Questions for this topic are coming soon.</p></article>
+      <article class="topic"><h3>Finances</h3><p>Questions for this topic are coming soon.</p></article>
+      <article class="topic"><h3>Sexuality</h3><p>Questions for this topic are coming soon.</p></article>
+    </div>
+  </div>
+</section>
+
 <section class="band gospel" id="gospel">
   <div class="wrap">
     <div class="intro">
       <div class="kicker" style="color:#f3c56f">The good news</div>
       <h2>A divine rescue mission</h2>
       <p class="lead" style="color:#c6dadd">God loves us and cares about every aspect of our lives. Here is the story of what he has done, and the invitation he offers you.</p>
-      <blockquote>"It's important to me to share the gospel with those who access the website." · Bob</blockquote>
+      <div class="avatar"><img src="img/bob.jpg" alt="Bob Buchan" width="1600" height="1067"><blockquote style="margin:0">"It's important to me to share the gospel with those who access the website." · Bob</blockquote></div>
     </div>
     <div>
       <ol class="path">
@@ -408,32 +515,35 @@ footer nav{margin:0}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top">
-      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 14c7-4 14-4 21 2 7-6 14-6 21-2v20c-7-4-14-4-21 2-7-6-14-6-21-2z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M24 0v34M17 7h14" stroke="#d99a2b" stroke-width="4.5"/></svg>
-      Teaching Believers
-    </a>
+    <div style="display:grid;gap:12px;max-width:420px">
+      <a class="logo-chip" href="#top" style="justify-self:start"><img src="img/logo.png" alt="Teaching Believers" width="1200" height="210"></a>
+      <p style="margin:0">Books and resources to encourage the body of Christ and help Christians grow in their faith and ministry.</p>
+      <p class="ftag">To encourage the body of Christ.</p>
+    </div>
     <nav aria-label="Footer">
-      <a href="#books">Books</a><a href="#resources">Resources</a><a href="#gospel">The Gospel</a><a href="#about">About Bob</a><a href="#contact">Contact</a>
+      <a href="#top">Home</a><a href="#books">Books</a><a href="#gospel">Gospel</a><a href="#assessment">Bible Knowledge Assessment</a><a href="#marriage">Marriage Questions</a><a href="#about">About Bob</a><a href="#contact">Contact</a>
     </nav>
-    <p class="small">© Bob Buchan · Teaching Believers. Design preview.</p>
+    <p class="small">© 2026 Teaching Believers • Bob Buchan. All rights reserved.</p>
   </div>
 </footer>
 
 <script>
 {
 const books=[
- {img:'journey',t:"Christ's Journey to the Cross",s:'A 40-day devotional',d:"Walk step by step through the final days of Jesus' earthly life, from his triumphal entry into Jerusalem to his betrayal, unjust trial and painful death. We see the worst of humanity revealed, and the best and most complete expression of God's amazing love.",l:[['Print · Amazon','https://www.amazon.com/Christs-Journey-Cross-Bob-Buchan/dp/B0HH4XQML3'],['Print · Walmart','https://www.walmart.com/ip/Christ-s-Journey-to-the-Cross-Paperback-9798233579912/20936415035'],['Barnes & Noble','https://www.barnesandnoble.com/w/christs-journey-to-the-cross-bob-buchan/1149539793?ean=9798233579912']]},
- {img:'impact',t:'Maximum Impact',s:'Essential tools for pastors and teachers',d:"With the best Bible teachers a click away, local church leaders can feel inadequate as communicators. This practical guide shares what Bob has learned over the years about delivering the Word with clarity and conviction.",l:[['Print · Amazon','https://www.amazon.com/Maximum-Impact-Essential-Pastors-Teachers/dp/B0HHBZFYDT'],['Print · Walmart','https://www.walmart.com/ip/Maximum-Impact-Essential-Tools-for-Pastors-and-Teachers-Paperback-9798235001442/20947368247'],['Barnes & Noble','https://www.barnesandnoble.com/w/maximum-impact-bob-buchan/1150006091?ean=2940183469875']]},
- {img:'revital',t:'Revitalization',s:'Helping churches change',d:"We are entering a new day in church ministry. Change is necessary but increasingly complex, and it's painful to see churches implode when disruption occurs. Pastors and leaders need to receive God's vision and learn new skills to move the ministry forward.",l:[['Print · Amazon','https://www.amazon.com/Revitalization-Helping-Churches-Bob-Buchan/dp/B0HLB54NWY'],['Print · Walmart','https://www.walmart.com/ip/Revitalization-Helping-Churches-Change-Paperback-9798215184042/21078800934'],['Ebook · Barnes & Noble','https://www.barnesandnoble.com/w/revitalization-bob-buchan/1149826547?ean=2940196388408']]}
+ {img:'journey',t:"Christ's Journey to the Cross: A 40-Day Devotional",s:'A 40-day devotional focusing on the final week before Jesus died.',d:"Christ's Journey to the Cross is a 40-day devotional that invites readers to walk step by step through the final days of Jesus' earthly life—from his triumphal entry into Jerusalem to the agony of his betrayal, unjust trial, and painful death. During the week before his crucifixion, we see the worst of humanity revealed, when Jesus endured rejection and betrayal. In contrast, we also see the best and most complete expression of God's amazing love.",l:[['Print · Amazon','https://www.amazon.com/Christs-Journey-Cross-Bob-Buchan/dp/B0HH4XQML3'],['Print · Walmart','https://www.walmart.com/ip/Christ-s-Journey-to-the-Cross-Paperback-9798233579912/20936415035'],['Barnes & Noble','https://www.barnesandnoble.com/w/christs-journey-to-the-cross-bob-buchan/1149539793?ean=9798233579912']]},
+ {img:'revital',t:'Revitalization: Helping Churches Change',s:'',d:"We are entering into a new day in church ministry. Change is necessary but it's increasingly complex to do, and it's painful to see churches implode when disruption occurs. Pastors and congregational leaders need to receive God's vision and learn new skills to move the ministry forward.",l:[['Print · Amazon','https://www.amazon.com/Revitalization-Helping-Churches-Bob-Buchan/dp/B0HLB54NWY'],['Print · Walmart','https://www.walmart.com/ip/Revitalization-Helping-Churches-Change-Paperback-9798215184042/21078800934'],['Ebook · Barnes & Noble','https://www.barnesandnoble.com/w/revitalization-bob-buchan/1149826547?ean=2940196388408']]},
+ {img:'impact',t:'Maximum Impact: Essential Tools for Pastors and Teachers',s:'How to deliver the Word in the most effective way — the things Bob has learned over the years.',d:"In today's world, people have access to the very best Bible teachers through radio, television, and online resources. It often leaves local church leaders feeling horribly inadequate as communicators, when compared to the best of the best. Maximum Impact: Essential Tools for Pastors and Teachers is a practical guide to help you communicate with clarity and conviction.",l:[['Print · Amazon','https://www.amazon.com/Maximum-Impact-Essential-Pastors-Teachers/dp/B0HHBZFYDT'],['Print · Walmart','https://www.walmart.com/ip/Maximum-Impact-Essential-Tools-for-Pastors-and-Teachers-Paperback-9798235001442/20947368247'],['Barnes & Noble','https://www.barnesandnoble.com/w/maximum-impact-bob-buchan/1150006091?ean=2940183469875']]}
 ];
+const quiz=[['Scripture Background','rHFkPCzdPH3CwU535cx4Ji','scripture'],['The Nature of God','tXo2bJFsnPtTtbEEHasMfE','god'],['The Teaching of Jesus','xi4EuKUTTFd9W3gTbbnA7W','teaching'],['The Work of Jesus','5Pdnm9PjAgeHkAVrU4vEFg','work'],['Christian Living','fjLEC97c3VCHjQcf6gQxHA','living']];
+document.getElementById('quiz').innerHTML=quiz.map(([t,id,img],i)=>`<article class="q"><small>Section ${i+1} of 5</small><div class="bar">${quiz.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><h3>${t}</h3><img src="img/qr-${img}.png" alt="QR code for the ${t} assessment" width="212" height="212" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-${id}" target="_blank" rel="noopener">Take ${t} Assessment</a></article>`).join('');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shelf=document.getElementById('shelf');
-shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy"><div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></div></article>`).join('')+
-`<article class="book rare"><img src="img/firstlove.jpg" alt="Cover of First Love That Lasts" loading="lazy"><div><h3>First Love That Lasts</h3><div class="sub">Bob's 1988 book · only from Bob &amp; Linda</div><p>Bob wrote and published this book in 1988. The only way to get a copy is to order it directly from Bob and Linda through this site.</p></div><div class="price"><b>$10.00</b><ul><li>US shipping included; overseas shipping extra</li><li>About 225 copies available</li><li>Allow 2–3 weeks for shipping</li></ul><a class="btn gold" href="#contact" data-topic="Ordering First Love That Lasts">Order a copy</a></div></article>`;
+shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy"><div><h3>${esc(b.t)}</h3>${b.s?`<div class="sub">${esc(b.s)}</div>`:''}<p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div></div></article>`).join('');
 
 document.getElementById('audio').addEventListener('click',()=>{document.getElementById('audioNote').textContent='Square checkout will open here on the live site.'});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){document.getElementById('topic').value=a.dataset.topic}});
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('sent').style.display='block';f.reset()});
+document.getElementById('oform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('osent').style.display='block'});
 }
 </script>
 </body>

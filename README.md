@@ -21,10 +21,10 @@ None. The site has no secrets or server-side configuration.
 ## Files
 
 - `index.html`: the whole site (markup, styles and script)
-- `img/`: book covers and photos (`logo.png`, `emblem.png` and `bob.jpg` are included but not used by the page yet)
+- `img/`: book covers (including the First Love back cover), photos, the logo and the five assessment QR codes (`emblem.png` is included but not used by the page yet)
 
 ## Not yet connected
 
-- The contact form doesn't send messages yet; it shows a preview notice. Connect it to a form service or email handler.
-- The "Buy the audiobook" button needs Square checkout connected.
-- The Bible Knowledge Assessment and Marriage Questions buttons link to the prototype at teaching-believers.vibepreview.app. Point them at their final pages.
+- The contact form doesn't send messages yet; it shows a notice instead. Connect it to a form service or email handler.
+- The "Buy the audiobook" button and the First Love That Lasts order form need Square checkout connected. The overseas shipping cost for First Love is still to be decided.
+- The Marriage Questions topics are waiting on Bob's "Let's Talk" question links; each topic currently says the questions are coming soon.
