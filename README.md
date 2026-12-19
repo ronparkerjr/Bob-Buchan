@@ -23,8 +23,11 @@ None. The site has no secrets or server-side configuration.
 - `index.html`: the whole site (markup, styles and script)
 - `img/`: book covers (including the First Love back cover), photos, the logo and the five assessment QR codes (`emblem.png` is included but not used by the page yet)
 
+## Web forms
+
+The contact form and the First Love That Lasts order form send to teachingbelievers@gmail.com through [FormSubmit](https://formsubmit.co). To change the address, edit the `action` of both forms in `index.html`. FormSubmit emails an activation link to a new address on its first submission; nothing is delivered until that link is clicked.
+
 ## Not yet connected
 
-- The contact form doesn't send messages yet; it shows a notice instead. Connect it to a form service or email handler.
-- The "Buy the audiobook" button and the First Love That Lasts order form need Square checkout connected. The overseas shipping cost for First Love is still to be decided.
+- The "Buy the audiobook" button needs Square checkout connected. First Love That Lasts orders arrive by email with no payment taken. The overseas shipping cost is still to be decided.
 - The Marriage Questions topics are waiting on Bob's "Let's Talk" question links; each topic currently says the questions are coming soon.

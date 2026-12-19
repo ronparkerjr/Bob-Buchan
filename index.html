@@ -180,7 +180,11 @@ input,textarea,select{font:16px var(--sans);color:var(--ink);background:var(--bg
 textarea{min-height:140px;resize:vertical}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .mail{font:600 clamp(19px,2vw,23px) var(--serif);color:var(--gold-ink);overflow-wrap:anywhere}
-#sent{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.status{background:var(--soft);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:15px;margin:0}
+.status:empty{display:none}
+.status.bad{background:#fbe3df;color:#5c1510}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
 @media(max-width:820px){.contact .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
 
 /* first love order */
@@ -193,7 +197,6 @@ textarea{min-height:140px;resize:vertical}
 .order .facts2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
 .order .facts2 span{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
 .three{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
-#osent{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
 @media(max-width:860px){.order{grid-template-columns:1fr}.covers{max-width:360px}.three{grid-template-columns:1fr 1fr}.three label:first-child{grid-column:1/-1}}
 
 /* assessment */
@@ -417,27 +420,31 @@ footer nav{margin:0}
         <h3 style="font-size:clamp(26px,3vw,34px)">First Love That Lasts (1988)</h3>
         <p style="color:var(--mute)">Bob wrote and published this book in 1988. The only way to purchase it is by contacting Bob and Linda directly through this site.</p>
         <div class="facts2"><span>$10.00, US shipping included</span><span>Overseas shipping extra</span><span>About 225 copies available</span><span>Allow 2–3 weeks for shipping</span></div>
-        <form id="oform" novalidate style="margin-top:18px">
+        <form id="oform" action="https://formsubmit.co/teachingbelievers@gmail.com" method="POST" novalidate style="margin-top:18px">
+          <input type="hidden" name="_subject" value="Book order request: First Love That Lasts">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="two">
-            <label for="oname">Your name *<input id="oname" autocomplete="name" required></label>
-            <label for="oemail">Email address *<input id="oemail" type="email" autocomplete="email" required></label>
+            <label for="oname">Your name *<input id="oname" name="name" autocomplete="name" required></label>
+            <label for="oemail">Email address *<input id="oemail" name="email" type="email" autocomplete="email" required></label>
           </div>
-          <label for="ostreet">Shipping street address *<input id="ostreet" autocomplete="street-address" required></label>
+          <label for="ostreet">Shipping street address *<input id="ostreet" name="Street address" autocomplete="street-address" required></label>
           <div class="three">
-            <label for="ocity">City *<input id="ocity" autocomplete="address-level2" required></label>
-            <label for="ostate">State / Province *<input id="ostate" autocomplete="address-level1" required></label>
-            <label for="ozip">ZIP / Postal code *<input id="ozip" autocomplete="postal-code" required></label>
+            <label for="ocity">City *<input id="ocity" name="City" autocomplete="address-level2" required></label>
+            <label for="ostate">State / Province *<input id="ostate" name="State / Province" autocomplete="address-level1" required></label>
+            <label for="ozip">ZIP / Postal code *<input id="ozip" name="ZIP / Postal code" autocomplete="postal-code" required></label>
           </div>
           <label for="ocountry">Country
-            <select id="ocountry" autocomplete="country-name">
+            <select id="ocountry" name="Country" autocomplete="country-name">
               <option>United States (free shipping included)</option>
               <option>Canada (overseas / international shipping extra)</option>
               <option>United Kingdom (overseas shipping extra)</option>
               <option>Other international (overseas shipping extra)</option>
             </select>
           </label>
-          <button class="btn gold" type="submit" style="justify-self:start">Submit order &amp; pay $10.00 via Square</button>
-          <p id="osent" role="status">Square checkout isn't connected yet, so no order was placed. Once it is, this button will take you to payment and Bob &amp; Linda will be notified at teachingbeliever@gmail.com.</p>
+          <button class="btn gold" type="submit" style="justify-self:start">Send order request</button>
+          <p style="margin:0;font-size:15px;color:var(--mute)">No payment is taken here. Bob &amp; Linda will reply by email to arrange payment and shipping.</p>
+          <p id="osent" class="status" role="status"></p>
         </form>
       </div>
     </div>
@@ -501,9 +508,12 @@ footer nav{margin:0}
       <h2>Questions, prayer or a book order</h2>
       <p class="lead">Whether you have a question about the gospel, want marriage coaching, or would like a copy of <i>First Love That Lasts</i>, Bob and Linda would love to hear from you.</p>
       <p style="margin:24px 0 4px;color:var(--mute)">Email</p>
-      <p class="mail">teachingbeliever@gmail.com</p>
+      <p class="mail">teachingbelievers@gmail.com</p>
     </div>
-    <form id="form" novalidate>
+    <form id="form" action="https://formsubmit.co/teachingbelievers@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New message from the Teaching Believers website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
         <label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
@@ -517,9 +527,9 @@ footer nav{margin:0}
           <option>Something else</option>
         </select>
       </label>
-      <label for="msg">Message<textarea id="msg" name="msg" required></textarea></label>
+      <label for="msg">Message<textarea id="msg" name="message" required></textarea></label>
       <button class="btn gold" type="submit" style="justify-self:start">Send message</button>
-      <p id="sent" role="status">This is a design preview, so the message wasn't sent. On the live site it would go to Bob and Linda.</p>
+      <p id="sent" class="status" role="status"></p>
     </form>
   </div>
 </section>
@@ -554,8 +564,26 @@ shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" 
 
 document.getElementById('audio').addEventListener('click',()=>{document.getElementById('audioNote').textContent='Square checkout will open here on the live site.'});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){document.getElementById('topic').value=a.dataset.topic}});
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('sent').style.display='block';f.reset()});
-document.getElementById('oform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('osent').style.display='block'});
+
+// Both forms go to Bob's inbox through FormSubmit (https://formsubmit.co). The address is in each form's action.
+const send=(id,statusId,thanks)=>document.getElementById(id).addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,st=document.getElementById(statusId),btn=f.querySelector('button[type=submit]'),label=btn.textContent;
+  if(!f.reportValidity())return;
+  btn.disabled=true;btn.textContent='Sending…';st.textContent='';st.classList.remove('bad');
+  try{
+    const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f))),signal:AbortSignal.timeout(20000)});
+    const d=await r.json();
+    if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);
+    f.reset();st.textContent=thanks;
+  }catch(err){
+    console.error('Form not sent:',err);
+    st.classList.add('bad');st.textContent="Sorry, that didn't go through. Your details are still here, so you can try again, or email teachingbelievers@gmail.com.";
+  }
+  btn.disabled=false;btn.textContent=label;
+});
+send('form','sent','Thank you! Your message has been sent to Bob and Linda.');
+send('oform','osent','Thank you! Your order request has been sent. Bob and Linda will email you about payment and shipping.');
 }
 </script>
 </body>
