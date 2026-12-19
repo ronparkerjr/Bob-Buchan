@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching Believers redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081d25);
+--soft:light-dark(#eef5f4,#0c2a35);
+--ink:light-dark(#10232b,#e9f1f1);
+--mute:light-dark(#4a5f66,#a9bfc3);
+--deep:#0b3443;--deeper:#06222d;
+--gold:#d99a2b;--gold-ink:light-dark(#8a5a06,#f0bd5c);
+--line:light-dark(#d5e3e2,#1d4250);
+--card:light-dark(#ffffff,#0f2f3b);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;
+--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:clamp(21px,2vw,25px);line-height:1.2}
+p{margin:0 0 1em}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.kicker{font-weight:600;color:var(--gold-ink);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gold{background:var(--gold);color:#1d1203;box-shadow:0 8px 24px -8px rgba(217,154,43,.7)}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+.solid{background:var(--deep);color:#fff}
+:root[data-theme=dark] .solid{background:#1b5568}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .solid{background:#1b5568}}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deeper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px var(--serif);flex:none}
+.brand svg{width:40px;height:34px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;color:#d8e8ea}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+nav a.cta{background:var(--gold);color:#1d1203;font-weight:600}
+@media(max-width:820px){header .wrap{padding-block:8px}nav{margin-left:0;width:100%;padding-bottom:4px}}
+
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;isolation:isolate;padding-inline:max(5vw,16px)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;min-height:min(86vh,760px);padding-block:clamp(56px,7vw,96px)}
+.hero h1{max-width:13ch;text-shadow:0 2px 30px rgba(3,20,28,.5)}
+.hero .lead{color:#d3e4e6}
+.hero .kicker{color:#f3c56f}
+.cover3d{display:block;justify-self:center;width:min(330px,70vw);position:relative}
+.cover3d img{border-radius:4px 10px 10px 4px;box-shadow:-2px 0 0 rgba(255,255,255,.25) inset,0 40px 70px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);transform:perspective(1200px) rotateY(-14deg) rotateX(3deg);animation:float 7s ease-in-out infinite}
+.cover3d .tag{position:absolute;left:-18px;bottom:36px;background:#fff;color:var(--deep);border-radius:14px;padding:12px 16px;font-weight:600;font-size:15px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);max-width:210px;line-height:1.3}
+.cover3d .tag b{display:block;font:600 19px var(--serif);color:#8a5a06}
+@keyframes float{50%{transform:perspective(1200px) rotateY(-10deg) rotateX(1deg) translateY(-10px)}}
+.ray{animation:shimmer 6s ease-in-out infinite}
+.ray:nth-of-type(2n){animation-delay:-2s}.ray:nth-of-type(3n){animation-delay:-4s}
+@keyframes shimmer{50%{opacity:.25}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;min-height:0}.cover3d{width:min(240px,62vw)}.cover3d .tag{left:auto;right:-10px}}
+
+/* facts */
+.facts{background:var(--deeper);color:#fff;padding-block:28px}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts div{border-left:2px solid var(--gold);padding-left:16px}
+.facts b{display:block;font:600 clamp(28px,3vw,40px)/1.1 var(--serif);color:#f3c56f}
+.facts span{color:#bcd2d5;font-size:15px}
+@media(max-width:700px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* featured */
+.featured .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
+.featured .pic{position:relative}
+.featured .pic img{border-radius:12px;box-shadow:0 30px 60px -24px rgba(6,34,45,.55)}
+.featured .pic::before{content:"";position:absolute;inset:8% -6% -6% 8%;background:var(--soft);border-radius:24px;z-index:-1}
+.featured blockquote{margin:0 0 24px;font:500 clamp(21px,2.1vw,26px)/1.35 var(--serif);border-left:3px solid var(--gold);padding-left:18px}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.extra{background:var(--soft);border-radius:14px;padding:18px 20px}
+.extra h3{font-size:19px;margin-bottom:4px}
+.extra p{font-size:15px;color:var(--mute);margin-bottom:12px}
+.extra .btn{min-height:44px;font-size:15px;padding:0 16px}
+.note{font-size:14px;color:var(--gold-ink);margin:8px 0 0;min-height:1.2em}
+@media(max-width:820px){.featured .wrap{grid-template-columns:1fr}.featured .pic{max-width:340px}.extras{grid-template-columns:1fr}}
+
+/* shelf */
+.shelf{background:var(--soft)}
+.shelf .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.book{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;background:var(--card);border-radius:18px;padding:24px;box-shadow:0 1px 0 var(--line),0 20px 40px -32px rgba(6,34,45,.5)}
+.book img{border-radius:3px 6px 6px 3px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45);transition:transform .3s}
+.book:hover img{transform:translateY(-6px) rotate(-1.5deg)}
+.book .sub{color:var(--gold-ink);font-weight:600;font-size:15px;margin-bottom:8px}
+.book p{font-size:16px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;border:1.5px solid var(--line);background:var(--bg)}
+.links a:hover{border-color:var(--gold);color:var(--gold-ink)}
+.book.rare{grid-column:1/-1;grid-template-columns:150px minmax(0,1fr) minmax(0,.7fr);background:var(--deep);color:#fff}
+.book.rare p{color:#c6dadd}.book.rare .sub{color:#f3c56f}
+.price{background:rgba(255,255,255,.08);border-radius:14px;padding:20px;align-self:center}
+.price b{font:600 40px/1 var(--serif);color:#f3c56f;display:block}
+.price ul{padding-left:18px;margin:12px 0 16px;color:#c6dadd;font-size:15px}
+@media(max-width:960px){.books{grid-template-columns:1fr}.book.rare{grid-template-columns:150px minmax(0,1fr)}.price{grid-column:1/-1}}
+@media(max-width:520px){.book,.book.rare{grid-template-columns:1fr}.book img{width:140px}}
+
+/* resources */
+.res .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.tile{border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:340px}
+.tile svg.art{width:84px;height:84px;margin-bottom:22px}
+.tile p{flex:1}
+.t1{background:#f6e7c8;color:#2b1d05}
+.t2{background:#f4d9d5;color:#3a1212}
+.t3{background:var(--deep);color:#fff}
+.t3 p{color:#cfe0e2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips span{background:rgba(255,255,255,.65);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.areas{display:flex;gap:6px;margin:0 0 20px}
+.areas i{flex:1;height:10px;border-radius:5px;background:#d99a2b}
+.areas i:nth-child(2){opacity:.85}.areas i:nth-child(3){opacity:.7}.areas i:nth-child(4){opacity:.55}.areas i:nth-child(5){opacity:.4}
+.tile .btn{align-self:flex-start}
+.t1 .btn,.t2 .btn{background:#10232b;color:#fff}
+@media(max-width:900px){.res .grid{grid-template-columns:1fr}.tile{min-height:0}}
+
+/* gospel */
+.gospel{background:linear-gradient(180deg,var(--deeper),#0b3443 70%,#16506a);color:#fff;position:relative;overflow:hidden}
+.gospel .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.gospel .intro{position:sticky;top:100px;align-self:start}
+.gospel .intro p{color:#c6dadd}
+.gospel blockquote{margin:24px 0 0;font:500 21px/1.4 var(--serif);color:#f3c56f}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(#2a6378,#f3c56f)}
+.path li{position:relative;padding:0 0 34px 48px}
+.path li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:#0b3443;border:3px solid #5d97a8}
+.path li:nth-last-child(-n+3)::before{border-color:#f3c56f}
+.path h3{color:#fff;margin-bottom:8px}
+.path p{color:#d0e1e3;margin:0 0 .7em}
+.path cite{font-style:normal;color:#f3c56f;font-weight:600}
+.invite{background:#fff;color:var(--deep);border-radius:22px;padding:28px 30px;margin-left:48px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.invite p{font:600 clamp(22px,2.3vw,28px)/1.3 var(--serif);margin-bottom:18px}
+@media(max-width:860px){.gospel .wrap{grid-template-columns:1fr}.gospel .intro{position:static}.invite{margin-left:0}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.photo{position:relative}
+.photo img{border-radius:22px;aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.photo figcaption{position:absolute;right:16px;bottom:16px;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 16px var(--serif)}
+.creds{display:grid;gap:10px;margin:22px 0}
+.creds div{display:flex;gap:14px;align-items:baseline}
+.creds b{flex:none;width:58px;font:600 18px var(--serif);color:var(--gold-ink)}
+.creds span{color:var(--mute);font-size:16px}
+.nations{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nations span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--soft)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px)}
+form{background:var(--card);border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mail{font:600 clamp(19px,2vw,23px) var(--serif);color:var(--gold-ink);overflow-wrap:anywhere}
+#sent{display:none;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:15px}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+
+footer{background:var(--deeper);color:#bcd2d5;padding:48px max(5vw,16px) 36px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+footer .brand{color:#fff}
+footer nav{margin:0}
+.small{font-size:13px;color:#86a3a8;width:100%;margin:0}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Teaching Believers home">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 14c7-4 14-4 21 2 7-6 14-6 21-2v20c-7-4-14-4-21 2-7-6-14-6-21-2z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M24 0v34M17 7h14" stroke="#d99a2b" stroke-width="4.5"/></svg>
+      Teaching Believers
+    </a>
+    <nav aria-label="Main">
+      <a href="#books">Books</a>
+      <a href="#resources">Resources</a>
+      <a href="#gospel">The Gospel</a>
+      <a href="#about">About Bob</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun" cx="62%" cy="0%" r="75%"><stop offset="0" stop-color="#ffe7ad"/><stop offset=".28" stop-color="#e8a94a"/><stop offset=".62" stop-color="#1d5a6c"/><stop offset="1" stop-color="#0b3443"/></radialGradient>
+      <linearGradient id="fall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff8e4"/><stop offset="1" stop-color="#bfe3ea"/></linearGradient>
+      <linearGradient id="mist" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cfe9ee" stop-opacity="0"/><stop offset="1" stop-color="#cfe9ee" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#06222d" stop-opacity=".85"/><stop offset=".55" stop-color="#06222d" stop-opacity=".1"/><stop offset="1" stop-color="#06222d" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1440" height="800" fill="url(#sun)"/>
+    <g fill="#fff6dc">
+      <polygon class="ray" points="880,0 960,0 1180,800 1010,800" opacity=".16"/>
+      <polygon class="ray" points="860,0 900,0 820,800 690,800" opacity=".13"/>
+      <polygon class="ray" points="930,0 990,0 1440,640 1440,760" opacity=".1"/>
+      <polygon class="ray" points="840,0 870,0 420,800 300,800" opacity=".09"/>
+    </g>
+    <path d="M0 300 Q180 240 360 290 T720 260 L760 800 H0Z" fill="#2c6a7b" opacity=".7"/>
+    <path d="M1440 280 Q1260 230 1120 280 T980 270 L960 800 H1440Z" fill="#2c6a7b" opacity=".7"/>
+    <path d="M820 230 h220 c-10 200 30 400 60 570 H780 c30-170 50-370 40-570z" fill="url(#fall)" opacity=".85"/>
+    <g stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none"><path d="M860 250 C850 420 840 600 820 800"/><path d="M930 240 V800"/><path d="M1000 250 C1010 420 1030 600 1060 800"/></g>
+    <path d="M0 380 Q120 330 260 370 Q420 420 560 360 Q700 300 830 330 L800 800 H0Z" fill="#164a5b"/>
+    <path d="M1440 360 Q1330 320 1220 350 Q1120 380 1030 330 L1080 800 H1440Z" fill="#164a5b"/>
+    <path d="M0 520 Q240 470 520 540 Q760 600 1000 560 Q1240 520 1440 560 V800 H0Z" fill="url(#mist)"/>
+    <path d="M0 640 Q300 590 640 650 Q980 710 1440 650 V800 H0Z" fill="#0b3443"/>
+    <path d="M0 720 Q360 690 760 730 Q1100 760 1440 720 V800 H0Z" fill="#06222d"/>
+    <rect width="1440" height="800" fill="url(#shade)"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="kicker">Bob Buchan · author, pastor, coach</div>
+      <h1>Books and resources to encourage the body of Christ</h1>
+      <p class="lead">Bob Buchan provides books and ministry resources to help Christians, pastors and Christian leaders grow in their faith and ministry.</p>
+      <div class="row">
+        <a class="btn gold" href="#books">Explore the books</a>
+        <a class="btn ghost" href="#gospel">Read the gospel message</a>
+      </div>
+    </div>
+    <a class="cover3d" href="#featured" aria-label="Featured book: Saturated">
+      <img src="img/saturated.jpg" alt="Saturated: The Holy Spirit's Power for Today, by Bob Buchan" width="1333" height="2000">
+      <span class="tag"><b>Featured: Saturated</b>The Holy Spirit's power for today</span>
+    </a>
+  </div>
+</section>
+
+<section class="facts" aria-label="Bob at a glance">
+  <div class="wrap">
+    <div><b>20+ years</b><span>as a church planter and lead pastor</span></div>
+    <div><b>5 books</b><span>for believers, pastors and leaders</span></div>
+    <div><b>7 nations</b><span>served in mission work</span></div>
+    <div><b>Since 1979</b><span>married to Linda, with five children</span></div>
+  </div>
+</section>
+
+<section class="band featured" id="featured">
+  <div class="wrap">
+    <div class="pic"><img src="img/saturated.jpg" alt="Cover of Saturated: a couple watching a sunlit waterfall" width="1333" height="2000"></div>
+    <div>
+      <div class="kicker">Featured book</div>
+      <h2>Saturated: The Holy Spirit's Power for Today</h2>
+      <blockquote>A book on the Holy Spirit that Bob wants every Christian he knows to have access to.</blockquote>
+      <p class="lead">The early church transformed the world by boldly proclaiming the gospel and living it out through the power of the Holy Spirit. This book takes you on an inspiring journey through the New Testament, exploring the person and work of the Holy Spirit and his vital role in the life of every believer.</p>
+      <div class="links">
+        <a href="https://www.amazon.com/Saturated-Holy-Spirits-Power-Today/dp/B0HS8TBYVG">Print · Amazon</a>
+        <a href="https://www.walmart.com/ip/Saturated-The-Holy-Spirit-s-Power-for-Today-Paperback-9798233707902/20999020586">Print · Walmart</a>
+        <a href="https://www.barnesandnoble.com/w/saturated-bob-buchan/1149811370?ean=2940182713429">Ebook · Barnes &amp; Noble</a>
+      </div>
+      <div class="extras">
+        <div class="extra">
+          <h3>Audiobook · $3.00</h3>
+          <p>After payment you'll get an email with a download of the audiobook.</p>
+          <button class="btn solid" id="audio" type="button">Buy the audiobook</button>
+          <p class="note" id="audioNote" aria-live="polite"></p>
+        </div>
+        <div class="extra">
+          <h3>Small-group questions</h3>
+          <p>Free discussion questions for studying the book together.</p>
+          <a class="btn solid" href="https://files.leadconnectorhq.com/file/6b25824c0fa10ffa2ca9a6bc/saturated-group-discussion-questions.pdf">Get the free PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shelf" id="books">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker">The bookshelf</div>
+        <h2>More books by Bob Buchan</h2>
+      </div>
+      <p class="lead" style="margin:0;max-width:44ch">Ordering and shipping are handled by Amazon, Walmart and Barnes &amp; Noble. One title is ordered directly from Bob and Linda.</p>
+    </div>
+    <div class="books" id="shelf"></div>
+  </div>
+</section>
+
+<section class="band res" id="resources">
+  <div class="wrap">
+    <div class="kicker">Free resources</div>
+    <h2>Grow in the Word, and in your marriage</h2>
+    <div class="grid">
+      <article class="tile t1">
+        <svg class="art" viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="10" width="56" height="66" rx="8" fill="#fff"/><rect x="14" y="10" width="56" height="66" rx="8" fill="none" stroke="#2b1d05" stroke-width="3"/><g stroke="#2b1d05" stroke-width="3" stroke-linecap="round"><path d="M26 28h10M26 44h10M26 60h10"/></g><circle cx="52" cy="28" r="6" fill="#d99a2b"/><circle cx="52" cy="44" r="6" fill="none" stroke="#2b1d05" stroke-width="3"/><circle cx="52" cy="60" r="6" fill="#d99a2b"/></svg>
+        <h3>Bible Knowledge Assessment</h3>
+        <div class="areas" title="Five key areas" aria-label="Covers five key areas"><i></i><i></i><i></i><i></i><i></i></div>
+        <p>Test your knowledge of Scripture with a multiple-choice assessment. It focuses on five key areas, information every Christian should learn.</p>
+        <a class="btn" href="https://teaching-believers.vibepreview.app/bible-knowledge-assessment">Take the free assessment</a>
+      </article>
+      <article class="tile t2">
+        <svg class="art" viewBox="0 0 84 84" aria-hidden="true"><circle cx="32" cy="42" r="22" fill="#fff" stroke="#3a1212" stroke-width="3"/><circle cx="52" cy="42" r="22" fill="#e07a6f" fill-opacity=".55" stroke="#3a1212" stroke-width="3"/></svg>
+        <h3>Marriage Questions</h3>
+        <div class="chips"><span>Communication</span><span>Conflict resolution</span><span>Finances</span><span>Sexuality</span></div>
+        <p>Bob and Linda do marriage coaching. These free discussion questions help couples talk about what matters most.</p>
+        <a class="btn" href="https://teaching-believers.vibepreview.app/marriage-questions">See the questions</a>
+      </article>
+      <article class="tile t3">
+        <svg class="art" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="#f3c56f" opacity=".18"/><circle cx="42" cy="42" r="22" fill="#f3c56f" opacity=".25"/><path d="M42 16v52M28 32h28" stroke="#f3c56f" stroke-width="6" stroke-linecap="round"/></svg>
+        <h3>The Gospel</h3>
+        <p>"It's important to me to share the gospel with those who access the website." Read the good news, simply told.</p>
+        <a class="btn gold" href="#gospel">Read the gospel message</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band gospel" id="gospel">
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker" style="color:#f3c56f">The good news</div>
+      <h2>A divine rescue mission</h2>
+      <p class="lead" style="color:#c6dadd">God loves us and cares about every aspect of our lives. Here is the story of what he has done, and the invitation he offers you.</p>
+      <blockquote>"It's important to me to share the gospel with those who access the website." · Bob</blockquote>
+    </div>
+    <div>
+      <ol class="path">
+        <li><h3>Made in his image</h3><p>We are all very special to God as people made in his image. He loves us and cares about every aspect of our lives. But we've got a problem—it's called sin. And the essence of sin is rebelling against God and choosing to live contrary to his will.</p></li>
+        <li><h3>Jesus came to earth</h3><p>That is why Jesus came to earth. It was a divine rescue mission! Unlike us, Jesus lived a perfect life. But then some evil men nailed him to a Roman cross and buried him in a tomb.</p></li>
+        <li><h3>Not a helpless victim</h3><p>However, Jesus wasn't a helpless victim of circumstances. His death was God's way of paying the penalty for our sins. But that's not the end of the story. The Son of God rose from the dead and appeared to his closest disciples and to more than 500 people <cite>(1 Corinthians 15:3–6)</cite>.</p></li>
+        <li><h3>The empty tomb</h3><p>The Roman soldiers who crucified him and the religious leaders who opposed him were shocked to discover that the tomb was empty and Jesus' body was gone. The powers of death could not hold Christ in the grave, for on that first Easter morning, Christ arose!</p></li>
+        <li><h3>More than a man</h3><p>No other religious leader died to take the punishment that you and I deserve. And no other person in history has ever been raised from the dead, never to die again. His resurrection gives us confidence that Jesus was more than a man. God himself took on human flesh to show us what he's like and to reveal his love in a tangible way.</p></li>
+        <li><h3>Not by being good enough</h3><p>The good news is, we can have a personal relationship with God. But it doesn't come from trying to be good enough to earn his favor. Nor is it achieved by relying on ourselves and on what we can do to please him.</p></li>
+        <li><h3>Trust in Jesus</h3><p>Instead, we must trust in Jesus and believe that his sacrifice was sufficient to provide us with the gift of forgiveness and eternal life. By placing our lives in his hands, we can have peace with God and experience true fulfillment within.</p></li>
+      </ol>
+      <div class="invite">
+        <p>Why not invite Jesus to be the Lord of your life right now and surrender yourself to him?</p>
+        <a class="btn solid" href="#contact" data-topic="A question about the gospel">Have a question? Ask Bob</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <figure class="photo" style="margin:0">
+      <img src="img/couple.jpg" alt="Bob and Linda Buchan outdoors in autumn" width="1600" height="1067">
+      <figcaption>Bob &amp; Linda Buchan</figcaption>
+    </figure>
+    <div>
+      <div class="kicker">About Bob</div>
+      <h2>A pastor's heart, decades in the making</h2>
+      <p>Bob has extensive experience as a church planter and a lead pastor for over two decades. More recently, he served as the Marriage and Family pastor of a large congregation in central Ohio, and he has coached and consulted many pastors and Christian leaders over the years.</p>
+      <div class="creds">
+        <div><b>B.A.</b><span>Otterbein University, active in Cru and the Fellowship of Christian Athletes</span></div>
+        <div><b>M.Ed.</b><span>Counseling psychology, Georgia State University with what is now Richmont Graduate University, training counselors to work from a biblical perspective</span></div>
+        <div><b>Th.M.</b><span>Theology, International Seminary</span></div>
+      </div>
+      <p style="margin-bottom:4px;font-weight:600">Mission work in</p>
+      <div class="nations"><span>Liberia</span><span>Nigeria</span><span>Central African Republic</span><span>Senegal</span><span>Kenya</span><span>Ukraine</span><span>South Africa</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Get in touch</div>
+      <h2>Questions, prayer or a book order</h2>
+      <p class="lead">Whether you have a question about the gospel, want marriage coaching, or would like a copy of <i>First Love That Lasts</i>, Bob and Linda would love to hear from you.</p>
+      <p style="margin:24px 0 4px;color:var(--mute)">Email</p>
+      <p class="mail">teachingbeliever@gmail.com</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email address<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label for="topic">What's this about?
+        <select id="topic" name="topic">
+          <option>A question about the gospel</option>
+          <option>Ordering First Love That Lasts</option>
+          <option>Marriage coaching</option>
+          <option>Speaking or consulting</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label for="msg">Message<textarea id="msg" name="msg" required></textarea></label>
+      <button class="btn gold" type="submit" style="justify-self:start">Send message</button>
+      <p id="sent" role="status">This is a design preview, so the message wasn't sent. On the live site it would go to Bob and Linda.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 14c7-4 14-4 21 2 7-6 14-6 21-2v20c-7-4-14-4-21 2-7-6-14-6-21-2z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M24 0v34M17 7h14" stroke="#d99a2b" stroke-width="4.5"/></svg>
+      Teaching Believers
+    </a>
+    <nav aria-label="Footer">
+      <a href="#books">Books</a><a href="#resources">Resources</a><a href="#gospel">The Gospel</a><a href="#about">About Bob</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="small">© Bob Buchan · Teaching Believers. Design preview.</p>
+  </div>
+</footer>
+
+<script>
+{
+const books=[
+ {img:'journey',t:"Christ's Journey to the Cross",s:'A 40-day devotional',d:"Walk step by step through the final days of Jesus' earthly life, from his triumphal entry into Jerusalem to his betrayal, unjust trial and painful death. We see the worst of humanity revealed, and the best and most complete expression of God's amazing love.",l:[['Print · Amazon','https://www.amazon.com/Christs-Journey-Cross-Bob-Buchan/dp/B0HH4XQML3'],['Print · Walmart','https://www.walmart.com/ip/Christ-s-Journey-to-the-Cross-Paperback-9798233579912/20936415035'],['Barnes & Noble','https://www.barnesandnoble.com/w/christs-journey-to-the-cross-bob-buchan/1149539793?ean=9798233579912']]},
+ {img:'impact',t:'Maximum Impact',s:'Essential tools for pastors and teachers',d:"With the best Bible teachers a click away, local church leaders can feel inadequate as communicators. This practical guide shares what Bob has learned over the years about delivering the Word with clarity and conviction.",l:[['Print · Amazon','https://www.amazon.com/Maximum-Impact-Essential-Pastors-Teachers/dp/B0HHBZFYDT'],['Print · Walmart','https://www.walmart.com/ip/Maximum-Impact-Essential-Tools-for-Pastors-and-Teachers-Paperback-9798235001442/20947368247'],['Barnes & Noble','https://www.barnesandnoble.com/w/maximum-impact-bob-buchan/1150006091?ean=2940183469875']]},
+ {img:'revital',t:'Revitalization',s:'Helping churches change',d:"We are entering a new day in church ministry. Change is necessary but increasingly complex, and it's painful to see churches implode when disruption occurs. Pastors and leaders need to receive God's vision and learn new skills to move the ministry forward.",l:[['Print · Amazon','https://www.amazon.com/Revitalization-Helping-Churches-Bob-Buchan/dp/B0HLB54NWY'],['Print · Walmart','https://www.walmart.com/ip/Revitalization-Helping-Churches-Change-Paperback-9798215184042/21078800934'],['Ebook · Barnes & Noble','https://www.barnesandnoble.com/w/revitalization-bob-buchan/1149826547?ean=2940196388408']]}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shelf=document.getElementById('shelf');
+shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy"><div><h3>${esc(b.t)}</h3><div class="sub">${esc(b.s)}</div><p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}">${esc(n)}</a>`).join('')}</div></div></article>`).join('')+
+`<article class="book rare"><img src="img/firstlove.jpg" alt="Cover of First Love That Lasts" loading="lazy"><div><h3>First Love That Lasts</h3><div class="sub">Bob's 1988 book · only from Bob &amp; Linda</div><p>Bob wrote and published this book in 1988. The only way to get a copy is to order it directly from Bob and Linda through this site.</p></div><div class="price"><b>$10.00</b><ul><li>US shipping included; overseas shipping extra</li><li>About 225 copies available</li><li>Allow 2–3 weeks for shipping</li></ul><a class="btn gold" href="#contact" data-topic="Ordering First Love That Lasts">Order a copy</a></div></article>`;
+
+document.getElementById('audio').addEventListener('click',()=>{document.getElementById('audioNote').textContent='Square checkout will open here on the live site.'});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){document.getElementById('topic').value=a.dataset.topic}});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;document.getElementById('sent').style.display='block';f.reset()});
+}
+</script>
+</body>
+</html>
