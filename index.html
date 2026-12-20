@@ -61,7 +61,7 @@ nav a:not(.cta){border-radius:0;background:linear-gradient(var(--gold),var(--gol
 nav a:not(.cta):is(:hover,:focus-visible,[aria-current]){background-size:calc(100% - 24px) 3px;color:#fff}
 nav a.cta{background:var(--gold);color:#1d1203;font-weight:600}
 nav a.cta[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-@media(max-width:900px){html{scroll-padding-top:116px}header .wrap{padding-block:8px;row-gap:4px}header nav{margin-left:0;width:100%}}
+@media(max-width:1080px){html{scroll-padding-top:116px}header .wrap{padding-block:8px;row-gap:4px}header nav{margin-left:0;width:100%}}
 footer nav{flex-wrap:wrap;max-width:560px}
 
 /* hero */
@@ -260,6 +260,7 @@ footer nav{margin:0}
       Teaching Believers
     </a>
     <nav aria-label="Main">
+      <a href="#top">Home</a>
       <a href="#about">About Bob</a>
       <a href="#books">Books</a>
       <a href="#assessment">Assessment</a>
@@ -270,7 +271,7 @@ footer nav{margin:0}
   </div>
 </header>
 
-<main id="top">
+<main>
 <section class="hero">
   <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
@@ -568,7 +569,7 @@ const quiz=[['Scripture Background','rHFkPCzdPH3CwU535cx4Ji','scripture'],['The 
 document.getElementById('quiz').innerHTML=quiz.map(([t,id,img],i)=>`<article class="q"><small>Section ${i+1} of 5</small><div class="bar">${quiz.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><h3>${t}</h3><img src="img/qr-${img}.png" alt="QR code for the ${t} assessment" width="212" height="212" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-${id}" target="_blank" rel="noopener">Take ${t} Assessment</a></article>`).join('');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shelf=document.getElementById('shelf');
-shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" loading="lazy"><div><h3>${esc(b.t)}</h3>${b.s?`<div class="sub">${esc(b.s)}</div>`:''}<p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>${b.audio?`<div class="extra"><h3>Audiobook · $3.00</h3><p>After payment you'll get an email with a download of the audiobook.</p><button class="btn solid" id="audioRevital" type="button">Buy the audiobook</button><p class="note" id="audioRevitalNote" aria-live="polite"></p></div>`:''}</div></article>`).join('');
+shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" width="1246" height="1996" loading="lazy"><div><h3>${esc(b.t)}</h3>${b.s?`<div class="sub">${esc(b.s)}</div>`:''}<p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>${b.audio?`<div class="extra"><h3>Audiobook · $3.00</h3><p>After payment you'll get an email with a download of the audiobook.</p><button class="btn solid" id="audioRevital" type="button">Buy the audiobook</button><p class="note" id="audioRevitalNote" aria-live="polite"></p></div>`:''}</div></article>`).join('');
 
 document.getElementById('audio').addEventListener('click',()=>{document.getElementById('audioNote').textContent='Square checkout will open here on the live site.'});
 document.getElementById('audioRevital').addEventListener('click',()=>{document.getElementById('audioRevitalNote').textContent='Square checkout will open here on the live site.'});
@@ -606,7 +607,7 @@ const spy=()=>{
   const line=document.querySelector('header').offsetHeight+innerHeight*.25;
   const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   const cur=atEnd?secs.at(-1):secs.filter(s=>s.getBoundingClientRect().top<=line).at(-1);
-  mark(cur?.id==='featured'?'books':cur?.id);
+  mark(cur?.id==='featured'?'books':cur?.id||'top');
 };
 const release=()=>{clearTimeout(timer);held=false;spy()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;held=true;mark(a.hash.slice(1));clearTimeout(timer);timer=setTimeout(release,1500)});
