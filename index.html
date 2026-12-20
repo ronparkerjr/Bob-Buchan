@@ -147,7 +147,9 @@ footer nav{flex-wrap:wrap;max-width:560px}
 @media(max-width:560px){.res .grid{grid-template-columns:1fr}}
 
 /* gospel */
-.gospel{background:linear-gradient(180deg,var(--deeper),#0b3443 70%,#16506a);color:#fff;position:relative;overflow:hidden}
+.gospel{background:linear-gradient(180deg,var(--deeper),#0b3443 70%,#16506a);color:#fff;position:relative;overflow:clip}
+.gospel .gtitle{color:#f3c56f;margin-bottom:.7em}
+.gospel .gsub{font-size:clamp(26px,2.8vw,36px);line-height:1.1}
 .gospel .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
 .gospel .intro{position:sticky;top:100px;align-self:start}
 .gospel .intro p{color:#c6dadd}
@@ -481,8 +483,9 @@ footer nav{margin:0}
 <section class="band gospel" id="gospel">
   <div class="wrap">
     <div class="intro">
+      <h2 class="gtitle">The Gospel of Jesus Christ</h2>
       <div class="kicker" style="color:#f3c56f">The good news</div>
-      <h2>A divine rescue mission</h2>
+      <h3 class="gsub">A divine rescue mission</h3>
       <p class="lead" style="color:#c6dadd">God loves us and cares about every aspect of our lives. Here is the story of what he has done, and the invitation he offers you.</p>
       <div class="avatar"><img src="img/bob.jpg" alt="Bob Buchan" width="1600" height="1067"><blockquote style="margin:0">"It's important to me to share the gospel with those who access the website." · Bob</blockquote></div>
     </div>
