@@ -227,12 +227,14 @@ textarea{min-height:140px;resize:vertical}
 
 /* marriage */
 .topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
-.topic{border-radius:18px;padding:24px;background:#f4d9d5;color:#3a1212;min-height:180px;display:flex;flex-direction:column}
-.topic:nth-child(2){background:#f6e7c8;color:#2b1d05}
-.topic:nth-child(3){background:#d7ebe6;color:#0e3328}
-.topic:nth-child(4){background:#e5dcef;color:#2a1840}
-.topic h3{flex:1}
-.topic p{font-size:15px;margin:0;opacity:.85}
+.topic{border-radius:18px;padding:24px;background:#f4d9d5;color:#3a1212;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--line),0 20px 40px -32px rgba(6,34,45,.5)}
+.topic:nth-child(4n+2){background:#f6e7c8;color:#2b1d05}
+.topic:nth-child(4n+3){background:#d7ebe6;color:#0e3328}
+.topic:nth-child(4n){background:#e5dcef;color:#2a1840}
+.topic h3{flex:1;font-size:21px;margin:0}
+.topic img{width:132px;height:auto;background:#fff;border-radius:10px;padding:6px;align-self:center}
+.topic .scan{font-size:13px;text-align:center;margin:-6px 0 0;opacity:.75}
+.topic .btn{justify-content:center;font-size:15px;padding:0 14px;text-align:center;line-height:1.2}
 @media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.topics{grid-template-columns:1fr}}
 .avatar{display:flex;gap:14px;align-items:center;margin-top:24px}
@@ -475,14 +477,27 @@ footer nav{margin:0}
 <section class="band" id="marriage">
   <div class="wrap">
     <div class="kicker">For couples</div>
-    <h2>Marriage Questions</h2>
-    <p class="lead">Bob and his wife Linda do marriage coaching. This is a free resource of discussion questions for couples, organized by topic: communication, conflict resolution, finances, and sexuality. Couples pick the questions most applicable to them and talk through them together.</p>
+    <h2>Let&rsquo;s Talk Conversation Guide</h2>
+    <p class="lead">Couples sometimes struggle to find meaningful things to talk about that will strengthen their relationship. Bob and Linda Buchan have created a valuable resource to help couples develop a deeper understanding of one another and experience greater intimacy.</p>
+    <p class="lead">The <i>Let&rsquo;s Talk Conversation Guide</i> features thought-provoking discussion questions organized into 13 categories, covering important areas of married life. Click a category to see the questions, or scan its QR code with your mobile device.</p>
     <div class="topics">
-      <article class="topic"><h3>Communication</h3><p>Questions for this topic are coming soon.</p></article>
-      <article class="topic"><h3>Conflict Resolution</h3><p>Questions for this topic are coming soon.</p></article>
-      <article class="topic"><h3>Finances</h3><p>Questions for this topic are coming soon.</p></article>
-      <article class="topic"><h3>Sexuality</h3><p>Questions for this topic are coming soon.</p></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Affection and Romance</h3><img src="img/qr-talk-affection.png" alt="QR code for Let&rsquo;s Talk About Affection and Romance" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-aZGqkoCmVyEbRwWyE4sHhA" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Communication</h3><img src="img/qr-talk-communication.png" alt="QR code for Let&rsquo;s Talk About Communication" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-pTf7vGNVE3txazgB9HZajp" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Conflict Management</h3><img src="img/qr-talk-conflict.png" alt="QR code for Let&rsquo;s Talk About Conflict Management" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-rJZLpczR6FmVwSnWJCxA47" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Family and Friends</h3><img src="img/qr-talk-family.png" alt="QR code for Let&rsquo;s Talk About Family and Friends" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-6XbnudTWT7QU2y7FyQ9am7" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Financial Management</h3><img src="img/qr-talk-financial.png" alt="QR code for Let&rsquo;s Talk About Financial Management" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-8FxBPhK8S7jJzjWuZAsULu" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Growing Up Years</h3><img src="img/qr-talk-growing-up.png" alt="QR code for Let&rsquo;s Talk About Growing Up Years" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-hc31aW58cDXtx7wLjYDPn4" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Habits and Activities</h3><img src="img/qr-talk-habits.png" alt="QR code for Let&rsquo;s Talk About Habits and Activities" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-4nLjaX6a2foVmn2Fgk3QkM" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Healthy Work-Life Balance</h3><img src="img/qr-talk-work-life.png" alt="QR code for Let&rsquo;s Talk About Healthy Work-Life Balance" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-oy9YMrr5NHz2Ji26dxzDUN" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Marital Oneness</h3><img src="img/qr-talk-oneness.png" alt="QR code for Let&rsquo;s Talk About Marital Oneness" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-kqe6Ctsjuh3Bbczou9yVE5" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Parenting</h3><img src="img/qr-talk-parenting.png" alt="QR code for Let&rsquo;s Talk About Parenting" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-hJptxA6Ap377Sy5TR18w4x" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Roles and Transitions</h3><img src="img/qr-talk-roles.png" alt="QR code for Let&rsquo;s Talk About Roles and Transitions" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-8narP32pBTLdvjaPuusArV" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Sexual Expectations</h3><img src="img/qr-talk-sexual.png" alt="QR code for Let&rsquo;s Talk About Sexual Expectations" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-qbG5VH6TmE9GLFGyisCYi5" target="_blank" rel="noopener">See the questions</a></article>
+      <article class="topic"><h3>Let&rsquo;s Talk About Spiritual Beliefs and Practices</h3><img src="img/qr-talk-spiritual.png" alt="QR code for Let&rsquo;s Talk About Spiritual Beliefs and Practices" width="196" height="196" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-p3WFsfvMYHZBRTdCrdQayd" target="_blank" rel="noopener">See the questions</a></article>
     </div>
+    <p style="margin-top:32px">Look over the list of questions and choose one for discussion. One idea is for the wife to pick a question on one occasion and then the husband can select one the next time. Make it your aim to hear and understand what your partner is saying before you respond with your own ideas. When differences are expressed, look for common ground and solutions you both can support.</p>
+    <p>It&rsquo;s a great idea to have weekly or bi-weekly marriage meetings, which is time set aside to plan for upcoming events (dates, birthdays, holidays, vacations, and more) and to talk about important topics. These questions can be used for your marriage meetings or for date night discussions.</p>
+    <p style="color:var(--mute)">This convenient digital resource can be accessed on computers, smartphones, and tablets, making it easy for couples to use wherever and whenever they choose.</p>
   </div>
 </section>
 
