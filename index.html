@@ -200,7 +200,7 @@ textarea{min-height:140px;resize:vertical}
 /* first love order */
 .order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:48px;background:var(--card);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
 .order form{box-shadow:none;padding:0;background:none}
-.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-self:start}
+.covers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-self:start;max-width:320px}
 .covers figure{margin:0}
 .covers img{border-radius:4px;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
 .covers figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
@@ -301,8 +301,8 @@ footer nav{margin:0}
   <div class="wrap">
     <div>
       <div class="kicker">Meet Bob Buchan</div>
-      <h1>Books and resources to encourage the body of Christ</h1>
-      <p class="lead">Bob Buchan provides books and ministry resources to encourage the body of Christ and help Christians, pastors, and Christian leaders grow in their faith and ministry.</p>
+      <h1>Books and resources to encourage you!</h1>
+      <p class="lead">Bob Buchan has a passion for helping individuals grow in their relationship with Jesus and equipping Christian leaders to be more effective in ministry.</p>
       <div class="row">
         <a class="btn gold" href="#books">Explore the books</a>
         <a class="btn ghost" href="#about">About Bob</a>
@@ -420,14 +420,17 @@ footer nav{margin:0}
 
     <div class="order" id="order">
       <div class="covers">
-        <figure><img src="img/firstlove.jpg" alt="First Love That Lasts, front cover" width="850" height="1433" loading="lazy"><figcaption>Front cover</figcaption></figure>
-        <figure><img src="img/firstlove-back.jpg" alt="First Love That Lasts, back cover" width="857" height="1428" loading="lazy"><figcaption>Back cover</figcaption></figure>
+        <figure><img src="img/firstlove.jpg" alt="First Love That Lasts, front cover" width="850" height="1433" loading="lazy"></figure>
       </div>
       <div>
         <div class="kicker">Order directly from Bob &amp; Linda</div>
         <h3 style="font-size:clamp(26px,3vw,34px)">First Love That Lasts (1988)</h3>
         <p style="color:var(--mute)">Bob wrote and published this book in 1988. The only way to purchase it is by contacting Bob and Linda directly through this site.</p>
-        <div class="facts2"><span>$10.00, US shipping included</span><span>Overseas shipping extra</span><span>About 225 copies available</span><span>Allow 2–3 weeks for shipping</span></div>
+        <p>The church in Ephesus had a great beginning. Its members demonstrated the joyful enthusiasm that often accompanies a new and growing faith. Yet, many years later, something had changed. They had left their first love.</p>
+        <p>Their story is not unique. Countless people begin their walk with the Lord filled with excitement and gratitude for all He has done for them. But somewhere along the way, the initial enthusiasm fades, the spiritual &ldquo;goosebumps&rdquo; wear off, and the passion they once experienced seems to diminish.</p>
+        <p>Why does this happen? And more importantly, what can be done about it?</p>
+        <p><i>First Love That Lasts</i> explores these questions through biblical insights and practical guidance that will help you deepen your love for Jesus, maintain a vibrant relationship with Him, and remain spiritually strong throughout your life!</p>
+        <div class="facts2"><span>$10.00, US shipping included</span><span>Overseas shipping extra</span><span>Allow 2–3 weeks for shipping</span></div>
         <form id="oform" action="https://formsubmit.co/teachingbelievers@gmail.com" method="POST" novalidate style="margin-top:18px">
           <input type="hidden" name="_subject" value="Book order request: First Love That Lasts">
           <input type="hidden" name="_template" value="table">
@@ -513,9 +516,8 @@ footer nav{margin:0}
 <section class="band contact" id="contact">
   <div class="wrap">
     <div>
-      <div class="kicker">Get in touch</div>
-      <h2>Questions, prayer or a book order</h2>
-      <p class="lead">Whether you have a question about the gospel, want marriage coaching, or would like a copy of <i>First Love That Lasts</i>, Bob and Linda would love to hear from you.</p>
+      <h2>CONTACT FORM</h2>
+      <p class="lead">If you have questions or comments or you want to order the book, <i>First Love That Lasts,</i> please let us know how to reach you.</p>
       <p style="margin:24px 0 4px;color:var(--mute)">Email</p>
       <p class="mail">teachingbelievers@gmail.com</p>
     </div>
@@ -529,10 +531,9 @@ footer nav{margin:0}
       </div>
       <label for="topic">What's this about?
         <select id="topic" name="topic">
-          <option>A question about the gospel</option>
           <option>Ordering First Love That Lasts</option>
-          <option>Marriage coaching</option>
-          <option>Speaking or consulting</option>
+          <option>Marriage Coaching</option>
+          <option>Speaking and Consulting</option>
           <option>Something else</option>
         </select>
       </label>
