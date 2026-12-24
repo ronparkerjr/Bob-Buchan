@@ -200,7 +200,13 @@ textarea{min-height:140px;resize:vertical}
 /* first love order */
 .order{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:48px;background:var(--card);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
 .order form{box-shadow:none;padding:0;background:none}
-.covers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-self:start;max-width:320px}
+.covers{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-self:start;max-width:150px}
+.featured-book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-bottom:48px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,40px);box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
+.featured-book .covers{max-width:320px}
+.shape-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.shape-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);text-align:center;box-shadow:0 20px 40px -32px rgba(6,34,45,.5)}
+.shape-card img{width:180px;height:auto;background:#fff;border-radius:10px;padding:8px}
+@media(max-width:860px){.featured-book,.shape-grid{grid-template-columns:1fr}}
 .covers figure{margin:0}
 .covers img{border-radius:4px;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
 .covers figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
@@ -417,6 +423,20 @@ footer nav{margin:0}
       </div>
       <p class="lead" style="margin:0;max-width:44ch">Ordering and shipping are handled by Amazon, Walmart and Barnes &amp; Noble. One title is ordered directly from Bob and Linda.</p>
     </div>
+    <div class="featured-book">
+      <div class="covers"><figure><img src="img/journey.jpg" alt="Christ's Journey to the Cross, front cover" width="246" height="396" loading="lazy"></figure></div>
+      <div>
+        <div class="kicker">Featured book</div>
+        <h3 style="font-size:clamp(26px,3vw,34px)">Christ's Journey to the Cross: A 40-Day Devotional</h3>
+        <p style="color:var(--mute)">A 40-day devotional focusing on the final week before Jesus died.</p>
+        <p>Christ's Journey to the Cross is a 40-day devotional that invites readers to walk step by step through the final days of Jesus' earthly life—from his triumphal entry into Jerusalem to the agony of his betrayal, unjust trial, and painful death. During the week before his crucifixion, we see the worst of humanity revealed, when Jesus endured rejection and betrayal. In contrast, we also see the best and most complete expression of God's amazing love.</p>
+        <div class="links">
+          <a href="https://www.amazon.com/Christs-Journey-Cross-Bob-Buchan/dp/B0HH4XQML3">Print · Amazon</a>
+          <a href="https://www.walmart.com/ip/Christ-s-Journey-to-the-Cross-Paperback-9798233579912/20936415035">Print · Walmart</a>
+          <a href="https://www.barnesandnoble.com/w/christs-journey-to-the-cross-bob-buchan/1149539793?ean=9798233579912">Barnes &amp; Noble</a>
+        </div>
+      </div>
+    </div>
     <div class="books" id="shelf"></div>
 
     <div class="order" id="order">
@@ -470,6 +490,32 @@ footer nav{margin:0}
     <p class="lead">Unfortunately, a lot of people are not grounded in their understanding of essential Bible truths. You can test your knowledge of Scripture with this multiple-choice assessment. This is not an evaluation of what you know about Bible trivia. It focuses on 5 key areas, information every Christian should learn.</p>
     <p style="color:var(--mute);margin:0">Click a button to take that section online, or scan its QR code with your mobile device.</p>
     <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section class="band" id="shape">
+  <div class="wrap">
+    <div class="kicker">Free survey</div>
+    <h2>Discovering Your Unique SHAPE</h2>
+    <div class="shape-grid">
+      <div>
+        <p>On September 10, 2025, Pastor Rick Warren published a daily devotional titled <i>What Your SHAPE Reveals About You</i>. In this insightful article, Warren discusses how discovering your unique SHAPE can help you understand how God has designed you to serve.</p>
+        <p><b>S – Spiritual Gifts:</b> How has God gifted you to serve?</p>
+        <p><b>H – Heart:</b> What do you love to do? What brings you joy?</p>
+        <p><b>A – Abilities:</b> What natural talents and abilities do you have?</p>
+        <p><b>P – Personality:</b> What kind of personality has God given you?</p>
+        <p><b>E – Experiences:</b> What life experiences have shaped you? These might include education, work, relationships, spiritual growth, and more.</p>
+        <p>By prayerfully examining these five areas, you can discover the unique way God has designed and equipped you to minister to others.</p>
+        <p><b>You are SHAPED to serve!</b></p>
+        <p>Click the button below to access a free online survey which will enable you to reflect on these five areas. It's also a great resource for discipling others and helping them discover how God has uniquely fashioned them to build up other believers and impact the world for Christ.</p>
+        <p>At the conclusion of the assessment, when you see the thank you page, click on the underlined link that says "Get a Copy of the Response." If you provide your email address, the results will be sent to you.</p>
+      </div>
+      <div class="shape-card">
+        <img src="data:image/png;base64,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" alt="QR code for the Discovering Your Unique SHAPE survey" width="212" height="212" loading="lazy">
+        <p style="color:var(--mute)">Scan on mobile, or use the button:</p>
+        <a class="btn gold" href="https://sprw.io/stt-fwtRM" target="_blank" rel="noopener">Take the free SHAPE survey</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -576,18 +622,18 @@ footer nav{margin:0}
 <script>
 {
 const books=[
- {img:'journey',t:"Christ's Journey to the Cross: A 40-Day Devotional",s:'A 40-day devotional focusing on the final week before Jesus died.',d:"Christ's Journey to the Cross is a 40-day devotional that invites readers to walk step by step through the final days of Jesus' earthly life—from his triumphal entry into Jerusalem to the agony of his betrayal, unjust trial, and painful death. During the week before his crucifixion, we see the worst of humanity revealed, when Jesus endured rejection and betrayal. In contrast, we also see the best and most complete expression of God's amazing love.",l:[['Print · Amazon','https://www.amazon.com/Christs-Journey-Cross-Bob-Buchan/dp/B0HH4XQML3'],['Print · Walmart','https://www.walmart.com/ip/Christ-s-Journey-to-the-Cross-Paperback-9798233579912/20936415035'],['Barnes & Noble','https://www.barnesandnoble.com/w/christs-journey-to-the-cross-bob-buchan/1149539793?ean=9798233579912']]},
  {img:'revital',audio:true,t:'Revitalization: Helping Churches Change',s:'',d:"We are entering into a new day in church ministry. Change is necessary but it's increasingly complex to do, and it's painful to see churches implode when disruption occurs. Pastors and congregational leaders need to receive God's vision and learn new skills to move the ministry forward.",l:[['Print · Amazon','https://www.amazon.com/Revitalization-Helping-Churches-Bob-Buchan/dp/B0HLB54NWY'],['Print · Walmart','https://www.walmart.com/ip/Revitalization-Helping-Churches-Change-Paperback-9798215184042/21078800934'],['Ebook · Barnes & Noble','https://www.barnesandnoble.com/w/revitalization-bob-buchan/1149826547?ean=2940196388408']]},
- {img:'impact',t:'Maximum Impact: Essential Tools for Pastors and Teachers',s:'How to deliver the Word in the most effective way — the things Bob has learned over the years.',d:"In today's world, people have access to the very best Bible teachers through radio, television, and online resources. It often leaves local church leaders feeling horribly inadequate as communicators, when compared to the best of the best. Maximum Impact: Essential Tools for Pastors and Teachers is a practical guide to help you communicate with clarity and conviction.",l:[['Print · Amazon','https://www.amazon.com/Maximum-Impact-Essential-Pastors-Teachers/dp/B0HHBZFYDT'],['Print · Walmart','https://www.walmart.com/ip/Maximum-Impact-Essential-Tools-for-Pastors-and-Teachers-Paperback-9798235001442/20947368247'],['Barnes & Noble','https://www.barnesandnoble.com/w/maximum-impact-bob-buchan/1150006091?ean=2940183469875']]}
+ {img:'impact',audio:true,t:'Maximum Impact: Essential Tools for Pastors and Teachers',s:'How to deliver the Word in the most effective way — the things Bob has learned over the years.',d:"In today's world, people have access to the very best Bible teachers through radio, television, and online resources. It often leaves local church leaders feeling horribly inadequate as communicators, when compared to the best of the best. Maximum Impact: Essential Tools for Pastors and Teachers is a practical guide to help you communicate with clarity and conviction.",l:[['Print · Amazon','https://www.amazon.com/Maximum-Impact-Essential-Pastors-Teachers/dp/B0HHBZFYDT'],['Print · Walmart','https://www.walmart.com/ip/Maximum-Impact-Essential-Tools-for-Pastors-and-Teachers-Paperback-9798235001442/20947368247'],['Barnes & Noble','https://www.barnesandnoble.com/w/maximum-impact-bob-buchan/1150006091?ean=2940183469875']]}
+ {img:'firstlove',t:'First Love That Lasts (1988)',s:'Order directly from Bob & Linda · $10.00, US shipping included',d:'The church in Ephesus had a great beginning. Its members demonstrated the joyful enthusiasm that often accompanies a new and growing faith. Yet, many years later, something had changed. They had left their first love.',l:[['Order from Bob & Linda','#order']]}
 ];
 const quiz=[['Scripture Background','rHFkPCzdPH3CwU535cx4Ji','scripture'],['The Nature of God','tXo2bJFsnPtTtbEEHasMfE','god'],['The Teaching of Jesus','xi4EuKUTTFd9W3gTbbnA7W','teaching'],['The Work of Jesus','5Pdnm9PjAgeHkAVrU4vEFg','work'],['Christian Living','fjLEC97c3VCHjQcf6gQxHA','living']];
 document.getElementById('quiz').innerHTML=quiz.map(([t,id,img],i)=>`<article class="q"><small>Section ${i+1} of 5</small><div class="bar">${quiz.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><h3>${t}</h3><img src="img/qr-${img}.png" alt="QR code for the ${t} assessment" width="212" height="212" loading="lazy"><p class="scan">Scan on mobile</p><a class="btn gold" href="https://sprw.io/stt-${id}" target="_blank" rel="noopener">Take ${t} Assessment</a></article>`).join('');
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shelf=document.getElementById('shelf');
-shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" width="1246" height="1996" loading="lazy"><div><h3>${esc(b.t)}</h3>${b.s?`<div class="sub">${esc(b.s)}</div>`:''}<p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>${b.audio?`<div class="extra"><h3>Audiobook · $3.00</h3><p>After payment you'll get an email with a download of the audiobook.</p><button class="btn solid" id="audioRevital" type="button">Buy the audiobook</button><p class="note" id="audioRevitalNote" aria-live="polite"></p></div>`:''}</div></article>`).join('');
+shelf.innerHTML=books.map(b=>`<article class="book"><img src="img/${b.img}.jpg" alt="Cover of ${esc(b.t)}" width="1246" height="1996" loading="lazy"><div><h3>${esc(b.t)}</h3>${b.s?`<div class="sub">${esc(b.s)}</div>`:''}<p>${esc(b.d)}</p><div class="links">${b.l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>${b.audio?`<div class="extra"><h3>Audiobook · $3.00</h3><p>After payment you'll get an email with a download of the audiobook.</p><button class="btn solid audio-buy" type="button">Buy the audiobook</button><p class="note" aria-live="polite"></p></div>`:''}</div></article>`).join('');
 
 document.getElementById('audio').addEventListener('click',()=>{document.getElementById('audioNote').textContent='Square checkout will open here on the live site.'});
-document.getElementById('audioRevital').addEventListener('click',()=>{document.getElementById('audioRevitalNote').textContent='Square checkout will open here on the live site.'});
+document.querySelectorAll('.audio-buy').forEach(btn=>btn.addEventListener('click',()=>{btn.nextElementSibling.textContent='Square checkout will open here on the live site.'}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){document.getElementById('topic').value=a.dataset.topic}});
 
 // Both forms go to Bob's inbox through FormSubmit (https://formsubmit.co). The address is in each form's action.
