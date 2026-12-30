@@ -541,10 +541,7 @@ footer nav{margin:0}
       <p style="margin:24px 0 4px;color:var(--mute)">Email</p>
       <p class="mail">teachingbelievers@gmail.com</p>
     </div>
-    <form id="form" action="https://formsubmit.co/teachingbelievers@gmail.com" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="New message from the Teaching Believers website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+    <form id="form" action="contact.php" method="POST" novalidate>
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
@@ -597,20 +594,16 @@ document.getElementById('audio').addEventListener('click',()=>{document.getEleme
 document.querySelectorAll('.audio-buy').forEach(btn=>btn.addEventListener('click',()=>{btn.nextElementSibling.textContent='Square checkout will open here on the live site.'}));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){document.getElementById('topic').value=a.dataset.topic}});
 
-// Both forms go to Bob's inbox through FormSubmit (https://formsubmit.co). The address is in each form's action.
+// The contact form posts to contact.php on this server, which emails Bob's inbox.
 const send=(id,statusId,thanks)=>document.getElementById(id).addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,st=document.getElementById(statusId),btn=f.querySelector('button[type=submit]'),label=btn.textContent;
   if(!f.reportValidity())return;
   btn.disabled=true;btn.textContent='Sending…';st.textContent='';st.classList.remove('bad');
   try{
-    const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),_captcha:'false'}),signal:AbortSignal.timeout(20000)});
+    const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f))),signal:AbortSignal.timeout(20000)});
     const t=await r.text();let d={};try{d=JSON.parse(t)}catch(_){}
-    // FormSubmit holds submissions sent before its one-time activation and
-    // delivers them once the activation link is clicked, so that response
-    // still means the message was received.
-    const held=/activat/i.test(d.message||t);
-    if(!held&&(!r.ok||String(d.success)!=='true'))throw new Error(d.message||r.status);
+    if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);
     f.reset();st.textContent=thanks;
   }catch(err){
     console.error('Form not sent:',err);
