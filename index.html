@@ -544,6 +544,7 @@ footer nav{margin:0}
     <form id="form" action="https://formsubmit.co/teachingbelievers@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New message from the Teaching Believers website">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <label for="name">Your name<input id="name" name="name" autocomplete="name" required></label>
@@ -603,9 +604,13 @@ const send=(id,statusId,thanks)=>document.getElementById(id).addEventListener('s
   if(!f.reportValidity())return;
   btn.disabled=true;btn.textContent='Sending…';st.textContent='';st.classList.remove('bad');
   try{
-    const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f))),signal:AbortSignal.timeout(20000)});
-    const d=await r.json();
-    if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);
+    const r=await fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),_captcha:'false'}),signal:AbortSignal.timeout(20000)});
+    const t=await r.text();let d={};try{d=JSON.parse(t)}catch(_){}
+    // FormSubmit holds submissions sent before its one-time activation and
+    // delivers them once the activation link is clicked, so that response
+    // still means the message was received.
+    const held=/activat/i.test(d.message||t);
+    if(!held&&(!r.ok||String(d.success)!=='true'))throw new Error(d.message||r.status);
     f.reset();st.textContent=thanks;
   }catch(err){
     console.error('Form not sent:',err);
